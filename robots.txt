@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://priyanshmalik108.github.io/maheshwar-flooring/sitemap.xml
