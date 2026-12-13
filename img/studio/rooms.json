@@ -1,0 +1,27 @@
+{
+ "living": {
+  "cx": 764,
+  "hy": 526,
+  "f": 1100,
+  "h": 1.5,
+  "wall": true,
+  "wallLum": 0.6039215686274509,
+  "name": "Living room"
+ },
+ "atrium": {
+  "cx": 640.0,
+  "hy": 455.0,
+  "f": 914.0,
+  "h": 1.6,
+  "wall": false,
+  "name": "Commercial atrium"
+ },
+ "court": {
+  "cx": 640.0,
+  "hy": 440.0,
+  "f": 800.0,
+  "h": 1.6,
+  "wall": false,
+  "name": "Sports hall"
+ }
+}

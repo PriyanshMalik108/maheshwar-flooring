@@ -3,9 +3,11 @@
 def build_all(g):
     globals().update(g)
     import pages2; pages2.__dict__.update(g); pages2.__dict__.update({k: v for k, v in globals().items() if k in ('VZ', 'LAYERS', 'PROC', 'FAQ', 'STATES')})
-    home(); about(); products(); product_pages(); applications(); visualiser(); manufacturing(); global_(); sustainability()
+    home(); about(); products(); product_pages(); applications(); manufacturing(); global_(); sustainability()
     import pages3; pages3.__dict__.update(g); pages3.build_extra()
-    pages2.build_more(); projects(); where_to_buy(); resources(); news(); careers(); contact(); legal(); notfound(); seo()
+    pages2.build_more(); projects();
+    import pages4; pages4.__dict__.update(g); pages4.build_all4()
+    where_to_buy(); resources(); news(); careers(); contact(); legal(); notfound(); seo()
 
 VZ = [('original', 'Original', ''), ('oak', 'Light oak', 'wood'), ('walnut', 'Smoked walnut', 'wood'), ('grey', 'Weathered grey', 'wood'),
       ('marble', 'White marble', 'tile'), ('nero', 'Nero marble', 'tile'), ('concrete', 'Grey concrete', 'tile'), ('rustic', 'Rustic plank', 'wood')]
@@ -46,8 +48,8 @@ def layers(p):
 def viz_block(p, full=False):
     sw = ''.join(f'<button type="button" data-k="{k}" data-kind="{kd}" aria-pressed="{str(i==0).lower()}" class="{"orig" if k=="original" else ""}" style="{"" if k=="original" else f"background-image:url({p}img/tx_{k}.jpg)"}"><span>{n}</span></button>' for i, (k, n, kd) in enumerate(VZ))
     return f'''<div class="vz"><div class="vzf mask"><canvas id="vzc" data-base="{p}img/" aria-label="Room preview with the selected floor design" width="1600" height="1064"></canvas><span class="lbl" id="vzl">Original floor</span></div>
-<div><p class="kick">Floor visualiser</p><h2 class="split" style="font-size:clamp(28px,3vw,40px)">See it in the room before you order.</h2><p class="lead" style="margin-top:12px">Tap a design to lay it on the floor. Lighting and shadows from the room are kept.</p>
-<div class="sw" id="sw">{sw}</div><div class="vzs"><button class="btn ink" id="vzadd" type="button">Add to sample request</button>{'' if full else f'<a class="btn ln" href="{p}visualiser.html">Open full visualiser</a>'}</div>
+<div><p class="kick">Design Studio</p><h2 class="split" style="font-size:clamp(28px,3vw,40px)">See it in the room before you order.</h2><p class="lead" style="margin-top:12px">Tap a design to lay it on the floor. Lighting and shadows from the room are kept.</p>
+<div class="sw" id="sw">{sw}</div><div class="vzs"><button class="btn ink" id="vzadd" type="button">Add to sample request</button>{'' if full else f'<a class="btn ln" href="{p}visualiser.html">Open Design Studio</a>'}</div>
 <p class="note">Designs shown are illustrative textures. The final MFIL design catalogue is {PH()}.</p></div></div>'''
 
 # ----------------------------------------------------------------------------- HOME
@@ -57,7 +59,7 @@ def home():
 <canvas class="rib" id="rib" aria-hidden="true"></canvas><span class="vtag">Illustrative footage</span>
 <div class="wrap"><p class="kick" style="color:var(--teal)">SIDCUL Sitarganj · Uttarakhand · Since 2006</p><h1 class="split">Engineered PVC surfaces for the way India builds.</h1>
 <p class="sub rv">Maheshwar Flooring Industries Limited makes vinyl flooring, coated fabrics, PVC sheeting, compounds and geomembranes — for homes, workplaces, vehicles and infrastructure, in India and six export markets.</p>
-<div class="cta rv"><a class="btn pri" href="products.html">Explore products {ARR}</a><a class="btn gh" href="visualiser.html">Try the floor visualiser</a></div>
+<div class="cta rv"><a class="btn pri" href="products.html">Explore products {ARR}</a><a class="btn gh" href="visualiser.html">Open the Design Studio</a></div>
 <div class="hf rv"><div><b>12 product lines</b><span>Across four verticals</span></div><div><b>ISO 9001:2015</b><span>Certified quality system</span></div><div><b>Exports</b><span>UK · UAE · KSA · SG · VN · CN</span></div>
 <button class="vp" id="vp" type="button" aria-label="Pause background film"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path id="vpi" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div></div>
 <span class="scue">Scroll</span></section>'''
@@ -73,7 +75,11 @@ def home():
     sun = f'''<section class="band"><div class="wrap split2"><div class="pimg mask"><img src="img/hero_living.jpg" alt="Living room with wood-look vinyl floor (illustrative)" loading="lazy" data-par=".08"></div>
 <div><p class="kick">Flagship range</p><h2 class="split">SUNSHINE vinyl flooring.</h2><p class="lead" style="margin-top:14px">Glossy 0.50 mm printed vinyl in 35 m rolls, in 1.50 m and 2.00 m widths — up to 70 m² from a single roll.</p>
 <ul class="feat">{''.join(f'<li>{f}</li>' for f in SUN_FEAT)}</ul><div class="cta" style="margin-top:26px"><a class="btn ink" href="products/pvc-flooring.html">View specification</a><button class="btn ln" type="button" data-sample="PVC Flooring (SUNSHINE)">Add to samples</button></div></div></div></section>'''
-    viz = f'<section class="band paper"><div class="wrap">{viz_block(p)}</div></section>'
+    combos = [('r_visualiser', 'Herringbone Walnut · Sage walls'), ('r_catalogue', 'Carrara Marble · Navy walls'), ('r_insights', 'Classic Walnut · Terracotta walls'), ('r_sitemap', 'Checkerboard Marble · Charcoal walls'), ('r_architects', 'Classic Terrazzo · Atrium')]
+    viz = f'''<section class="band paper"><div class="wrap split2" style="align-items:center"><div class="ba rv" id="ba" data-cursor="Drag"><img src="img/studio/living.jpg" alt="Room before"><img class="af" src="img/r_visualiser.jpg" alt="Room after with new floor and walls"><span class="hdl"></span><span class="tg l">Before</span><span class="tg r">After</span></div>
+<div><p class="kick">MFIL Design Studio</p><h2 class="split">Redesign a room in one click.</h2><p class="lead" style="margin-top:12px">59 floor designs, 19 wall colours, lighting, pattern direction and scale — in real rooms or a photo of your own. Drag the slider to compare.</p>
+<div class="ba-dots" id="badots">{''.join(f'<button type="button" data-img="{i}" aria-pressed="{str(k == 0).lower()}">{n}</button>' for k, (i, n) in enumerate(combos))}</div>
+<div class="cta" style="margin-top:22px"><a class="btn ink" href="visualiser.html">Open the Design Studio {ARR}</a><a class="btn ln" href="catalogue.html">Browse 59 designs</a></div></div></div></section>'''
     glob = f'''<section class="band world"><div class="wrap split2"><div><p class="kick">Global reach</p><h2 class="split">From Sitarganj to six countries.</h2><p class="lead" style="margin-top:14px">MFIL exports to markets across Europe, the Middle East and Asia.</p><ul class="mkl" id="mkl"></ul><div class="cta" style="margin-top:24px"><a class="btn pri" href="global.html">Export enquiries {ARR}</a></div></div>{mapsvg()}</div></section>'''
     inv = f'''<section class="band"><div class="wrap split2"><div><p class="kick">Investor relations</p><h2 class="split">Preparing for the public markets.</h2><p class="lead" style="margin-top:14px">MFIL is an unlisted public company at the pre-IPO stage. Governance, financial and offer documents will be published here as they become available.</p>
 <div class="cta" style="margin-top:24px"><a class="btn ink" href="investors.html">Investor centre</a><a class="arrow" href="investors.html#contact">Investor contact</a></div></div>
@@ -117,7 +123,7 @@ def products():
     af = '<button type="button" data-a="all" aria-pressed="true">Any use</button>' + ''.join(f'<button type="button" data-a="{k}" aria-pressed="false">{E(n)}</button>' for k, n in APPS.items())
     body = hero_inner(p, [(None, 'Products')], 'Twelve products. Four verticals.', 'Filter by vertical or by where it will be used.', 'st_white_sheet', 'Illustrative footage still') + f'''
 <section class="band"><div class="wrap"><div class="pill-row" id="vt" role="group" aria-label="Vertical">{vt}</div><div class="pill-row" id="af" role="group" aria-label="Application" style="margin-top:12px">{af}</div>
-<div class="grid g3" id="pg" style="margin-top:32px">{''.join(pcard(p, s) for s, *_ in P)}</div><div class="cta"><a class="btn ln" href="compare.html">Compare products {ARR}</a><a class="btn ln" href="visualiser.html">Floor visualiser</a></div><p id="none" hidden class="lead" style="margin-top:20px">No products match. <button class="btn ln" id="clr" type="button">Clear filters</button></p></div></section>
+<div class="grid g3" id="pg" style="margin-top:32px">{''.join(pcard(p, s) for s, *_ in P)}</div><div class="cta"><a class="btn ln" href="compare.html">Compare products {ARR}</a><a class="btn ln" href="visualiser.html">Design Studio</a></div><p id="none" hidden class="lead" style="margin-top:20px">No products match. <button class="btn ln" id="clr" type="button">Clear filters</button></p></div></section>
 <section class="band paper"><div class="wrap"><div class="head"><div><p class="kick">Compare</p><h2 class="split">The range at a glance.</h2></div></div><div class="scroll rv"><table class="tb"><thead><tr><th>Product</th><th>Vertical</th><th>Typical uses</th><th>Specification</th></tr></thead><tbody>
 {''.join(f'<tr><td><a href="products/{s}.html">{E(n)}</a></td><td>{E(VN[v])}</td><td>{", ".join(APPS[a] for a in ap)}</td><td>{"0.50 mm · 1.5/2.0 m × 35 m" if s=="pvc-flooring" else PH()}</td></tr>' for s, n, v, img, ap, *_ in P)}
 </tbody></table></div></div></section>''' + bigcta(p, 'Need a product not listed?', 'Tell us the application and specification — our team will advise.')

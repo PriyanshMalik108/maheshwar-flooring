@@ -184,7 +184,7 @@ def sitemap_html():
     p = ''
     groups = [('Company', [('about.html', 'About'), ('leadership.html', 'Leadership & board'), ('manufacturing.html', 'Manufacturing'), ('quality.html', 'Quality & R&D'), ('sustainability.html', 'Sustainability'), ('csr.html', 'CSR'), ('projects.html', 'Projects & clients'), ('gallery.html', 'Media gallery'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers')]),
               ('Products', [('products.html', 'All products'), ('compare.html', 'Compare products')] + [(f'products/{s}.html', n) for s, n, *_ in P]),
-              ('Solutions', [('applications.html', 'Applications'), ('visualiser.html', 'Floor visualiser'), ('global.html', 'Global reach'), ('where-to-buy.html', 'Where to buy'), ('resources.html', 'Resources'), ('insights.html', 'Insights'), ('support.html', 'Client support')]),
+              ('Solutions', [('applications.html', 'Applications'), ('visualiser.html', 'Design Studio'), ('global.html', 'Global reach'), ('where-to-buy.html', 'Where to buy'), ('resources.html', 'Resources'), ('insights.html', 'Insights'), ('support.html', 'Client support')]),
               ('Investors', [('investors.html', 'Investor centre'), ('ipo.html', 'IPO & offer documents'), ('regulation-46.html', 'Regulation 46 disclosures')]),
               ('Help', [('contact.html', 'Contact'), ('privacy.html', 'Privacy policy'), ('terms.html', 'Terms of use'), ('disclaimer.html', 'Disclaimer')])]
     cols = ''.join(f'<div class="card"><h3>{g}</h3><ul class="feat" style="gap:4px">' + ''.join(f'<li style="display:block"><a class="arrow" href="{p}{h}">{t}</a></li>' for h, t in l) + '</ul></div>' for g, l in groups)

@@ -49,13 +49,14 @@ DIRS = [('Prem Kapoor', 'Director'), ('Bihari Lal', 'Director'), ('Mahesh Kumar'
 MARKETS = [('United Kingdom', 'Europe'), ('Saudi Arabia', 'Middle East'), ('UAE (Dubai)', 'Middle East'), ('China', 'East Asia'), ('Vietnam', 'South-East Asia'), ('Singapore', 'South-East Asia')]
 
 # ---------------------------------------------------------------- chrome
-NAV = [('M:co', 'Company'), ('MEGA', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Visualiser'), ('global.html', 'Global'), ('M:inv', 'Investors'), ('contact.html', 'Contact')]
+NAV = [('M:co', 'Company'), ('MEGA', 'Products'), ('visualiser.html', 'Design Studio'), ('M:res', 'Resources'), ('global.html', 'Global'), ('M:inv', 'Investors'), ('contact.html', 'Contact')]
 SMALL = {'co': ('about', [('about.html', 'About MFIL'), ('leadership.html', 'Leadership & board'), ('manufacturing.html', 'Manufacturing'), ('quality.html', 'Quality & R&D'), ('sustainability.html', 'Sustainability'), ('csr.html', 'CSR'), ('projects.html', 'Projects & clients'), ('gallery.html', 'Media gallery'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers'), ('insights.html', 'Insights')]),
+         'res': ('resources', [('applications.html', 'Applications'), ('catalogue.html', 'Design catalogue'), ('architects.html', 'Architects & specifiers'), ('documents.html', 'Document library'), ('estimator.html', 'Project estimator'), ('resources.html', 'Installation & care'), ('insights.html', 'Insights'), ('support.html', 'Client support'), ('where-to-buy.html', 'Where to buy')]),
          'inv': ('investors', [('investors.html', 'Investor centre'), ('ipo.html', 'IPO & offer documents'), ('regulation-46.html', 'Regulation 46 disclosures'), ('investors.html#financials', 'Financial results'), ('investors.html#policies', 'Codes & policies'), ('investors.html#governance', 'Corporate governance'), ('investors.html#meetings', 'General meetings'), ('investors.html#grievance', 'Investor grievance'), ('investors.html#contact', 'Investor contact')])}
 
 def mega(p):
     cols = ''.join(f'<div><h4>{E(n)}</h4>' + ''.join(f'<a href="{p}products/{s}.html">{E(nm)}</a>' for s, nm, v, *_ in P if v == k) + '</div>' for k, n, *_ in VERTS)
-    return f'<div class="mega" role="menu">{cols}<div class="all"><a class="arrow" href="{p}products.html">All products</a><a class="arrow" href="{p}visualiser.html">Floor visualiser</a><a class="arrow" href="{p}compare.html">Compare products</a><a class="arrow" href="{p}resources.html">Catalogues &amp; guides</a></div></div>'
+    return f'<div class="mega" role="menu">{cols}<div class="all"><a class="arrow" href="{p}products.html">All products</a><a class="arrow" href="{p}visualiser.html">Design Studio</a><a class="arrow" href="{p}catalogue.html">Design catalogue (59 looks)</a><a class="arrow" href="{p}compare.html">Compare products</a><a class="arrow" href="{p}resources.html">Catalogues &amp; guides</a></div></div>'
 
 def header(p, cur):
     items = ''
@@ -68,13 +69,13 @@ def header(p, cur):
             items += f'<div class="mm{" on" if cur=="products" else ""}"><button type="button" aria-expanded="false" aria-haspopup="true">Products <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>{mega(p)}</div>'
         else:
             items += f'<a href="{p}{href}"{" class=on" if cur==href.split(".")[0] else ""}>{label}</a>'
-    dl = [('index.html', 'Home'), ('about.html', 'About'), ('leadership.html', 'Leadership & board'), ('products.html', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Floor visualiser'), ('manufacturing.html', 'Manufacturing'), ('quality.html', 'Quality & R&D'), ('global.html', 'Global reach'), ('insights.html', 'Insights'), ('compare.html', 'Compare products'), ('support.html', 'Client support'),
+    dl = [('index.html', 'Home'), ('about.html', 'About'), ('leadership.html', 'Leadership & board'), ('products.html', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Design Studio'), ('catalogue.html', 'Design catalogue'), ('architects.html', 'Architects & specifiers'), ('documents.html', 'Document library'), ('estimator.html', 'Project estimator'), ('manufacturing.html', 'Manufacturing'), ('quality.html', 'Quality & R&D'), ('global.html', 'Global reach'), ('insights.html', 'Insights'), ('compare.html', 'Compare products'), ('support.html', 'Client support'),
           ('projects.html', 'Projects & clients'), ('sustainability.html', 'Sustainability'), ('investors.html', 'Investor relations'), ('ipo.html', 'IPO & offer documents'), ('regulation-46.html', 'Regulation 46 disclosures'), ('csr.html', 'CSR'), ('gallery.html', 'Media gallery'), ('where-to-buy.html', 'Where to buy'), ('resources.html', 'Resources'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers'), ('contact.html', 'Contact')]
     drawer = ''.join(f'<a href="{p}{h}">{l}</a>' for h, l in dl)
-    return f'''<a class="skip" href="#main">Skip to content</a><div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 234 100" style="--l1:#fff;--l2:#d7e6f5;--l3:#9fd3ee;--l4:#7fe3dc"><use href="#mkw"/></svg><div class="bar"><i></i></div></div>
+    return f'''<a class="skip" href="#main">Skip to content</a><div class="curtain" id="curtain" aria-hidden="true"><div class="plate lg"><svg viewBox="0 0 234 100"><use href="#mk"/></svg><small>MAHESHWAR FLOORING INDUSTRIES LIMITED</small></div><div class="bar"><i></i></div></div>
 <div class="prog" id="prog"></div>
 <header class="hd"><div class="wrap in">
- <a class="brand" href="{p}index.html" aria-label="Maheshwar Flooring Industries Limited — home"><svg class="w" viewBox="0 0 234 100"><use href="#mkw"/></svg><svg class="c" viewBox="0 0 234 100"><use href="#mk"/></svg></a>
+ <a class="brand" href="{p}index.html" aria-label="Maheshwar Flooring Industries Limited — home"><svg class="c" viewBox="0 0 234 100"><use href="#mk"/></svg></a>
  <nav class="nav" aria-label="Main">{items}</nav>
  <button class="sbtn" type="button" aria-label="Search the site (Ctrl+K)" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
  <a class="btn pri" href="{p}contact.html?type=sample">Request a sample</a>
@@ -91,11 +92,11 @@ def footer(p):
     col = lambda h, l: f'<div><h4>{h}</h4>' + ''.join(f'<a href="{p}{a}">{b}</a>' for a, b in l) + '</div>'
     return f'''<footer class="ftr"><div class="wrap">
  <div class="fg">
-  <div><svg viewBox="0 0 234 100" style="height:56px;width:131px;--l1:#fff;--l2:#d7e6f5;--l3:#9fd3ee;--l4:#7fe3dc"><use href="#mkw"/></svg>
+  <div><div class="plate"><svg viewBox="0 0 234 100"><use href="#mk"/></svg><small>MAHESHWAR FLOORING INDUSTRIES LIMITED</small></div>
    <p style="margin-top:16px;max-width:36ch">Maheshwar Flooring Industries Limited — PVC floor coverings, coated fabrics, films &amp; sheeting, compounds and geomembranes from SIDCUL Sitarganj, Uttarakhand.</p>
    <p style="margin-top:12px">CIN U36100DL2006PLC151880 · ISO 9001:2015</p><div class="soc">{soc}</div></div>
   {col('Company', [('about.html', 'About us'), ('leadership.html', 'Leadership'), ('manufacturing.html', 'Manufacturing'), ('sustainability.html', 'Sustainability'), ('csr.html', 'CSR'), ('gallery.html', 'Media gallery'), ('insights.html', 'Insights'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers')])}
-  {col('Products', [('products.html?v=fc', 'Floor coverings'), ('products.html?v=cf', 'Coated fabrics'), ('products.html?v=fs', 'Films & sheeting'), ('products.html?v=ci', 'Compounds & infra'), ('visualiser.html', 'Floor visualiser'), ('resources.html', 'Catalogues')])}
+  {col('Products', [('products.html?v=fc', 'Floor coverings'), ('products.html?v=cf', 'Coated fabrics'), ('products.html?v=fs', 'Films & sheeting'), ('products.html?v=ci', 'Compounds & infra'), ('visualiser.html', 'Design Studio'), ('catalogue.html', 'Design catalogue'), ('architects.html', 'For architects'), ('documents.html', 'Document library')])}
   {col('Investors', [('investors.html', 'Investor centre'), ('ipo.html', 'IPO & offer documents'), ('investors.html#financials', 'Financial results'), ('investors.html#annual', 'Annual report & return'), ('investors.html#policies', 'Codes & policies'), ('regulation-46.html', 'Regulation 46 disclosures'), ('investors.html#grievance', 'Investor grievance')])}
   {col('Connect', [('contact.html', 'Contact us'), ('support.html', 'Client support'), ('where-to-buy.html', 'Where to buy'), ('global.html', 'Export enquiries'), ('contact.html?type=sample', 'Request samples'), ('privacy.html', 'Privacy policy'), ('terms.html', 'Terms of use'), ('disclaimer.html', 'Disclaimer'), ('sitemap.html', 'Sitemap')])}
  </div>
@@ -132,7 +133,6 @@ def page(name, title, desc, body, cur='', p='', solid=False, extra_js=''):
 {body}
 </main>
 {footer(p)}
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 {f'<script src="{p}assets/js/viz.js" defer></script>' if 'vzc' in body else ''}
 <script src="{p}assets/js/search-index.js" defer></script>
 <script src="{p}assets/js/site.js" defer></script>
@@ -171,9 +171,25 @@ def pdoc(t, note=None):
     return f'<div class="doc pend" tabindex="0">{DOC}<div><b>{t}</b><small>{note or PH()}</small></div><span class="dl">PDF</span></div>'
 
 PAGES_INDEX = []
+HERO = {'about.html': 'st_aerial_plant', 'leadership.html': 'st_worker_walk', 'quality.html': 'st_worker_line', 'csr.html': 'st_aerial_park', 'sustainability.html': 'st_river',
+ 'suppliers.html': 'st_forklift', 'gallery.html': 'st_hall2', 'careers.html': 'st_worker_machine', 'news.html': 'r_news', 'projects.html': 'hospital', 'applications.html': 'office',
+ 'global.html': 'port', 'investors.html': 'st_aerial_estate', 'ipo.html': 'st_river2', 'regulation-46.html': 'r_reg46', 'contact.html': 'st_aerial_top', 'support.html': 'r_support',
+ 'where-to-buy.html': 'factory', 'resources.html': 'r_resources', 'documents.html': 'r_documents', 'estimator.html': 'r_estimator', 'architects.html': 'r_architects',
+ 'catalogue.html': 'r_catalogue', 'visualiser.html': 'r_visualiser', 'compare.html': 'st_coating', 'products.html': 'st_white_sheet', 'insights.html': 'r_insights',
+ 'insights/choosing-vinyl-flooring.html': 'living_light', 'insights/sheet-vs-tiles-vs-lvt.html': 'r_formats', 'insights/caring-for-pvc-flooring.html': 'r_caring',
+ 'insights/what-is-pvc-coated-fabric.html': 'st_finishing', 'insights/geomembranes-explained.html': 'st_aerial_estate2', 'insights/ipo-process-india.html': 'minimal',
+ 'privacy.html': 'living_grey', 'terms.html': 'hero_living', 'disclaimer.html': 'court', 'sitemap.html': 'r_sitemap',
+ 'products/pvc-flooring.html': 'floor_close', 'products/pvc-gym-flooring.html': 'gym', 'products/pvc-coil-mats.html': 'lobby', 'products/pvc-insulating-mats.html': 'warehouse',
+ 'products/pvc-leather-cloth.html': 'sofa', 'products/pvc-foamed-leather-cloth.html': 'car', 'products/pvc-printed-laminated-non-woven.html': 'car_white',
+ 'products/knitted-fabric.html': 'st_print_line', 'products/pvc-sheeting.html': 'st_sheet_line', 'products/pvc-clear-sheet.html': 'white_room', 'products/pvc-granules.html': 'st_hall',
+ 'products/geo-membrane.html': 'st_aerial_green'}
 _write = write
 def write(path, s):
     import re
+    if path in HERO:
+        s = re.sub(r'(<img class="bg" src="(?:\.\./)?img/)[^"]+(\.jpg")', lambda m: m.group(1) + HERO[path] + m.group(2), s, count=1)
+    if path == 'manufacturing.html':
+        s = s.replace('poster="img/st_aerial_plant.jpg"', 'poster="img/st_roll_wind.jpg"', 1)
     if path.endswith('.html') and path != '404.html':
         t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'<meta name="description" content="(.*?)"', s)
         hs = re.findall(r'<h2[^>]*>(.*?)</h2>', s)
