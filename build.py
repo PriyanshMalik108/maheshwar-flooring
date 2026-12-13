@@ -183,9 +183,15 @@ HERO = {'about.html': 'st_aerial_plant', 'leadership.html': 'st_worker_walk', 'q
  'products/pvc-leather-cloth.html': 'sofa', 'products/pvc-foamed-leather-cloth.html': 'car', 'products/pvc-printed-laminated-non-woven.html': 'car_white',
  'products/knitted-fabric.html': 'st_print_line', 'products/pvc-sheeting.html': 'st_sheet_line', 'products/pvc-clear-sheet.html': 'white_room', 'products/pvc-granules.html': 'st_hall',
  'products/geo-membrane.html': 'st_aerial_green'}
+import hashlib
+def _ver(f):
+    try: return hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:8]
+    except Exception: return '1'
 _write = write
 def write(path, s):
     import re
+    for f in ['assets/css/site.css', 'assets/js/site.js', 'assets/js/studio.js', 'assets/js/studio-ui.js', 'assets/js/catalogue.js', 'assets/js/search-index.js']:
+        s = re.sub(r'(src|href)="((?:\.\./)?' + re.escape(f) + ')"', lambda m: f'{m.group(1)}="{m.group(2)}?v={_ver(f)}"', s)
     if path in HERO:
         s = re.sub(r'(<img class="bg" src="(?:\.\./)?img/)[^"]+(\.jpg")', lambda m: m.group(1) + HERO[path] + m.group(2), s, count=1)
     if path == 'manufacturing.html':
