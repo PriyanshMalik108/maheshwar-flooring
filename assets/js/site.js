@@ -198,6 +198,20 @@ if(sr){const inp=$('input',sr),ul=$('.sres',sr);let sel=-1;
 /* sliding tab content */
 $$('[data-tabs] button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentElement.dataset.tabs;$$(`[data-pane="${k}"]`).forEach(p=>{if(!p.hidden){p.style.opacity=0;p.style.transform='translateY(10px)';requestAnimationFrame(()=>{p.style.transition='opacity .45s,transform .5s cubic-bezier(.2,.7,.1,1)';p.style.opacity=1;p.style.transform='none'})}})}));
 
+/* ===== v4: compare, share, print, recently viewed, filters, cookie ===== */
+$$('[data-print]').forEach(b=>b.onclick=()=>print());
+$$('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(location.href);toast('Link copied to clipboard')}catch(e){}});
+const rvh=$('[data-rv]');{let L=store.get('mfil-rv',[]);if(rvh){const [s,n,im]=rvh.dataset.rv.split('|');L=[{s,n,im},...L.filter(x=>x.s!==s)].slice(0,6);store.set('mfil-rv',L)}
+  const box=$('.rvw');if(box){const cur=rvh?rvh.dataset.rv.split('|')[0]:'';const items=L.filter(x=>x.s!==cur);if(items.length){box.hidden=false;const pre=rvh?'':'products/';$('.rvl',box).innerHTML=items.map(x=>`<a href="${pre}${x.s}.html"><img src="${rvh?'../':''}img/${x.im}.jpg" alt=""><span></span></a>`).join('');$$('.rvl span',box).forEach((sp,i)=>sp.textContent=items[i].n)}}}
+const af=$('#artf');if(af){$$('button',af).forEach(b=>b.onclick=()=>{$$('button',af).forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('#arts .art').forEach(c=>{const sh=b.dataset.c==='all'||c.dataset.cat===b.dataset.c;c.classList.toggle('hid',!sh);if(sh){c.style.animation='none';void c.offsetWidth;c.style.animation=`pop .6s var(--ease) ${(n++%6)*.05}s both`}})})}
+const cmp=$('#cmp');if(cmp&&window.MFIL_PRODUCTS){const D=window.MFIL_PRODUCTS,SUN=window.MFIL_SUN||{},sels=$$('.cmpsel select');
+  const ph='<span class="ph">To be updated</span>';const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const draw=()=>{const ks=sels.map(s=>s.value);cmp.innerHTML=ks.map(k=>{if(!k)return '<div class="empty">Choose a product</div>';const p=D[k],sun=k==='pvc-flooring';
+    const row=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;return `<div class="c"><img src="img/${p.img}.jpg" alt=""><div class="b"><small class="note" style="margin:0">${esc(p.v)}</small><h3 style="margin-top:4px">${esc(p.n)}</h3><p class="note">${esc(p.s)}</p><dl>${row('Typical uses',esc(p.apps.join(', ')))}${row('Thickness',sun?SUN['Thickness']:ph)}${row('Width',sun?SUN['Roll width']:ph)}${row('Roll length',sun?SUN['Roll length']:ph)}${row('Finish',sun?SUN['Surface texture']:ph)}</dl><div class="cta" style="margin-top:16px"><a class="btn ln" href="products/${k}.html">View</a><button class="btn ink" type="button" data-add="${esc(p.n)}">Add sample</button></div></div></div>`}).join('');
+    $$('[data-add]',cmp).forEach(b=>b.onclick=()=>window.addSample(b.dataset.add));const u=new URL(location.href);u.searchParams.set('p',ks.filter(Boolean).join(','));history.replaceState(null,'',u)};
+  const q=(new URLSearchParams(location.search).get('p')||'').split(',').filter(k=>D[k]);q.slice(0,3).forEach((k,i)=>sels[i].value=k);sels.forEach(s=>s.onchange=draw);draw()}
+const ck=$('.cookie');if(ck&&!store.get('mfil-ck',false)){setTimeout(()=>ck.hidden=false,2500);$('button',ck).onclick=()=>{store.set('mfil-ck',true);ck.hidden=true}}
+
 const yr=$('#yr');yr&&(yr.textContent=new Date().getFullYear());
 onScroll();
 })();
