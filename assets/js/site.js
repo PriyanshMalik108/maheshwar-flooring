@@ -135,7 +135,7 @@ const pg=$('#pg');if(pg){let fv='all',fa='all';const run=()=>{let n=0;$$('.pc',p
 let bag=store.get('mfil-samples',[]);const bk=$('.bk'),bd2=$('.bd2');
 function rb(){if(!bk)return;$('b',bk).textContent=bag.length;bk.classList.toggle('on',bag.length>0);const ul=$('ul',bd2);ul.innerHTML=bag.length?bag.map((s,i)=>`<li><span></span><button type="button" data-i="${i}" aria-label="Remove">×</button></li>`).join(''):'<li>No designs yet.</li>';$$('li span',ul).forEach((s,i)=>s.textContent=bag[i]);$$('li button',ul).forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.i,1);save()})}
 function save(){store.set('mfil-samples',bag);rb()}
-window.addSample=n=>{if(bag.includes(n))return;if(bag.length>=6){bd2&&bd2.classList.add('open');return}bag.push(n);save();if(bk){bk.classList.remove('bump');void bk.offsetWidth;bk.classList.add('bump')}};
+window.addSample=n=>{if(bag.includes(n)){toast(n+' is already in your sample request');return}if(bag.length>=6){toast('Sample request is full (6 designs)');bd2&&bd2.classList.add('open');return}bag.push(n);save();toast('Added to sample request: '+n);if(bk){bk.classList.remove('bump');void bk.offsetWidth;bk.classList.add('bump')}};
 if(bk){bk.onclick=()=>bd2.classList.add('open');$('.bdx',bd2).onclick=()=>bd2.classList.remove('open');$('.bgo',bd2).onclick=()=>{store.set('mfil-prefill',{type:'Sample request',msg:'Please send samples of: '+bag.join(', ')+'.'});location.href=bd2.dataset.contact}}
 $$('[data-sample]').forEach(b=>b.addEventListener('click',()=>window.addSample(b.dataset.sample)));
 rb();
@@ -161,6 +161,42 @@ const cl=$('#cl');if(cl){const calc=()=>{const l=+cl.value||0,w=+$('#cw').value|
 
 /* ---------- smooth scroll (desktop) ---------- */
 if(FINE&&!RM&&window.Lenis){const l=new Lenis({lerp:.11,smoothWheel:true});(function r(t){l.raf(t);requestAnimationFrame(r)})(0);$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();l.scrollTo(t,{offset:-90})}}))}
+
+/* ===== v3 interactions ===== */
+function toast(msg){const t=$('.toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+window.mfilToast=toast;
+/* button label roll */
+$$('.btn').forEach(b=>{if(b.querySelector('.rl'))return;const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const t=tn.textContent.trim();const w=document.createElement('span');w.className='rl';w.innerHTML='<span></span><span aria-hidden="true"></span>';w.children[0].textContent=t;w.children[1].textContent=t;tn.replaceWith(w)});
+/* ripple */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.pill-row button,.sbtn');if(!b||RM)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(s);setTimeout(()=>s.remove(),750)});
+/* spotlight */
+if(FINE){document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.qk,.doc,.pc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})}
+/* hero mouse parallax */
+const hw=$('.hero .wrap');if(hw&&FINE&&!RM){const h=hw.parentElement;h.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;hw.style.transform=`translate3d(${x*-14}px,${y*-10}px,0)`});h.addEventListener('pointerleave',()=>hw.style.transform='')}
+/* marquee responds to scroll velocity */
+const mqd=$('#marq');if(mqd&&!RM){let last=scrollY,v=0;(function f(){const d=scrollY-last;last=scrollY;v+=(d-v)*.1;mqd.style.transform=`skewX(${Math.max(-12,Math.min(12,-v*.5))}deg)`;requestAnimationFrame(f)})()}
+/* smooth accordions */
+$$('details').forEach(d=>{const s=$('summary',d);s.addEventListener('click',e=>{if(RM)return;e.preventDefault();if(d.open){const h=d.offsetHeight;d.style.height=h+'px';requestAnimationFrame(()=>{d.style.transition='height .4s cubic-bezier(.2,.7,.1,1)';d.style.height=s.offsetHeight+'px'});setTimeout(()=>{d.open=false;d.style.height='';d.style.transition=''},400)}else{const h0=d.offsetHeight;d.open=true;const h1=d.scrollHeight;d.style.height=h0+'px';requestAnimationFrame(()=>{d.style.transition='height .45s cubic-bezier(.2,.7,.1,1)';d.style.height=h1+'px'});setTimeout(()=>{d.style.height='';d.style.transition=''},460)}})});
+/* lightbox */
+const lb=$('.lb');if(lb){const items=$$('.gi'),im=$('img',lb);let i=0;const show=k=>{i=(k+items.length)%items.length;im.src=items[i].dataset.full;im.style.animation='none';void im.offsetWidth;im.style.animation=''};
+  items.forEach((g,k)=>g.onclick=()=>{show(k);lb.hidden=false;$('.lbx',lb).focus()});$('.lbx',lb).onclick=()=>lb.hidden=true;$('.lbp',lb).onclick=()=>show(i-1);$('.lbn',lb).onclick=()=>show(i+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})}
+/* site search */
+const sr=$('.srch'),root=document.body.dataset.root||'';
+if(sr){const inp=$('input',sr),ul=$('.sres',sr);let sel=-1;
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hl=(t,q)=>{let o=esc(t);q.forEach(w=>{if(w.length>1)o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return o};
+  const run=()=>{const q=inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean),I=window.MFIL_INDEX||[];sel=-1;
+    if(!q.length){ul.innerHTML='';return}
+    const r=I.map(p=>{const T=p.t.toLowerCase(),D=(p.d+' '+p.k).toLowerCase();let s=0;for(const w of q){if(T.includes(w))s+=5;else if(D.includes(w))s+=1;else return null}return [s,p]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);
+    ul.innerHTML=r.length?r.map(([,p],k)=>`<li><a href="${root}${p.u}" style="animation-delay:${k*.04}s"><b>${hl(p.t,q)}</b><small>${hl(p.d.slice(0,140),q)}</small></a></li>`).join(''):'<li class="none">No results. Try “flooring”, “IPO” or “export”.</li>'};
+  const open=()=>{sr.classList.add('open');dr&&dr.classList.remove('open');setTimeout(()=>inp.focus(),60)},close=()=>{sr.classList.remove('open')};
+  $$('[data-search]').forEach(b=>b.addEventListener('click',open));$('.sx',sr).onclick=close;sr.addEventListener('click',e=>{if(e.target===sr)close()});
+  inp.addEventListener('input',run);
+  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(!sr.classList.contains('open'))return;if(e.key==='Escape')close();const as=$$('a',ul);if(!as.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,k)=>a.classList.toggle('on',k===sel))}if(e.key==='Enter'&&document.activeElement===inp){(as[sel]||as[0]).click()}})}
+/* sliding tab content */
+$$('[data-tabs] button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentElement.dataset.tabs;$$(`[data-pane="${k}"]`).forEach(p=>{if(!p.hidden){p.style.opacity=0;p.style.transform='translateY(10px)';requestAnimationFrame(()=>{p.style.transition='opacity .45s,transform .5s cubic-bezier(.2,.7,.1,1)';p.style.opacity=1;p.style.transform='none'})}})}));
 
 const yr=$('#yr');yr&&(yr.textContent=new Date().getFullYear());
 onScroll();

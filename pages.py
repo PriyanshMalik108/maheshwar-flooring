@@ -2,8 +2,9 @@
 
 def build_all(g):
     globals().update(g)
+    import pages2; pages2.__dict__.update(g); pages2.__dict__.update({k: v for k, v in globals().items() if k in ('VZ', 'LAYERS', 'PROC', 'FAQ', 'STATES')})
     home(); about(); products(); product_pages(); applications(); visualiser(); manufacturing(); global_(); sustainability()
-    investors(); projects(); where_to_buy(); resources(); news(); careers(); contact(); legal(); notfound(); seo()
+    pages2.build_more(); projects(); where_to_buy(); resources(); news(); careers(); contact(); legal(); notfound(); seo()
 
 VZ = [('original', 'Original', ''), ('oak', 'Light oak', 'wood'), ('walnut', 'Smoked walnut', 'wood'), ('grey', 'Weathered grey', 'wood'),
       ('marble', 'White marble', 'tile'), ('nero', 'Nero marble', 'tile'), ('concrete', 'Grey concrete', 'tile'), ('rustic', 'Rustic plank', 'wood')]
@@ -76,14 +77,16 @@ def home():
     inv = f'''<section class="band"><div class="wrap split2"><div><p class="kick">Investor relations</p><h2 class="split">Preparing for the public markets.</h2><p class="lead" style="margin-top:14px">MFIL is an unlisted public company at the pre-IPO stage. Governance, financial and offer documents will be published here as they become available.</p>
 <div class="cta" style="margin-top:24px"><a class="btn ink" href="investors.html">Investor centre</a><a class="arrow" href="investors.html#contact">Investor contact</a></div></div>
 <div class="grid g2 stg"><div class="fact"><small>CIN</small><b style="font-size:16px;word-break:break-all">U36100DL2006PLC151880</b></div><div class="fact"><small>Status</small><b>Unlisted public · pre-IPO</b></div><div class="fact"><small>Incorporated</small><b>25 Aug 2006</b></div><div class="fact"><small>Board</small><b>7 directors</b></div></div></div></section>'''
-    body = hero + stats() + marq + intro + hs(p) + aerial + apps + sun + layers(p) + viz + glob + inv + bigcta(p)
+    upd = f'''<section class="band paper"><div class="wrap"><div class="head"><div><p class="kick">Latest</p><h2 class="split">Updates &amp; quick links.</h2></div></div><div class="grid g4 stg">
+<a class="qk" href="ipo.html"><small>Investors</small><b>IPO &amp; offer documents</b><span class="arrow">Open</span></a><a class="qk" href="regulation-46.html"><small>Compliance</small><b>Regulation 46 disclosures</b><span class="arrow">Open</span></a><a class="qk" href="resources.html#downloads"><small>Downloads</small><b>Catalogues &amp; data sheets</b><span class="arrow">Open</span></a><a class="qk" href="where-to-buy.html"><small>Network</small><b>Find a dealer</b><span class="arrow">Open</span></a></div></div></section>'''
+    body = hero + stats() + marq + intro + hs(p) + aerial + apps + sun + layers(p) + viz + glob + inv + upd + bigcta(p)
     write('index.html', page('index.html', 'Maheshwar Flooring Industries Limited — PVC flooring, coated fabrics & sheeting', 'Maheshwar Flooring Industries Limited manufactures PVC vinyl flooring, coated fabrics, PVC sheeting, granules and geomembranes at SIDCUL Sitarganj, Uttarakhand, and exports to six countries.', body, 'index').replace('href="index.html"', 'href="./"', 0))
 
 # ----------------------------------------------------------------------------- ABOUT
 def about():
     p = ''
     dirs = ''.join(f'<div class="card"><div class="person"><i>{"".join(w[0] for w in n.split()[:2])}</i><div><b>{E(n)}</b><small>{r}</small></div></div></div>' for n, r in DIRS)
-    body = hero_inner(p, [(None, 'About')], 'Built on polymer know-how since 2006.', 'The story, people and principles behind Maheshwar Flooring Industries Limited.', 'st_aerial_plant', 'Illustrative aerial') + subnav([('story', 'Our story'), ('facts', 'Company facts'), ('values', 'What we stand for'), ('board', 'Board of directors'), ('milestones', 'Milestones'), ('certs', 'Certifications')]) + f'''
+    body = hero_inner(p, [(None, 'About')], 'Built on polymer know-how since 2006.', 'The story, people and principles behind Maheshwar Flooring Industries Limited.', 'st_aerial_plant', 'Illustrative aerial') + subnav([('story', 'Our story'), ('facts', 'Company facts'), ('values', 'What we stand for'), ('board', 'Board of directors'), ('milestones', 'Milestones'), ('awards', 'Awards'), ('certs', 'Certifications')]) + f'''
 <section class="band" id="story"><div class="wrap split2"><div><p class="kick">Our story</p><h2 class="split">From Delhi to the foothills of Uttarakhand.</h2></div>
 <div class="rv"><p class="lead">Maheshwar Flooring Industries Limited was incorporated in Delhi on 25 August 2006. Its manufacturing unit is located in the SIDCUL Sitarganj Industrial Area in Udham Singh Nagar district, Uttarakhand, where it makes PVC floor coverings, coated fabrics, films and sheeting, compounds and geomembranes.</p>
 <p class="lead" style="margin-top:14px">Founding story, promoter background and growth narrative: {PH()}.</p></div></div></section>
@@ -95,8 +98,10 @@ def about():
 <section class="band world" id="board"><div class="wrap"><div class="head"><div><p class="kick">Leadership</p><h2 class="split">Board of directors.</h2></div><p class="lead">As per MCA records. Profiles and photographs {PH()}.</p></div><div class="grid g3 stg">{dirs}</div></div></section>
 <section class="band" id="milestones"><div class="wrap split2" style="align-items:start"><div><p class="kick">Milestones</p><h2 class="split">Our journey.</h2></div>
 <div class="tl rv"><div><b>2006</b><p>Company incorporated in Delhi (25 August).</p></div><div><b>2019</b><p>GST registration of the Sitarganj, Uttarakhand plant (9 May).</p></div><div><b>Certification</b><p>ISO 9001:2015 quality management system. Year {PH()}.</p></div><div><b>Exports</b><p>Supplying customers in the UK, UAE, Saudi Arabia, Singapore, Vietnam and China.</p></div><div><b>Next</b><p>Pre-IPO stage — preparing for listing.</p></div></div></div></section>
+<section class="band" id="awards"><div class="wrap grid g2 stg"><div class="card lift"><p class="kick">Awards &amp; recognition</p><h3>{PH()}</h3><p class="note">Awards will be listed only with verifiable details.</p></div><div class="card lift"><p class="kick">Memberships</p><h3>{PH()}</h3><p class="note">Industry associations and export councils.</p></div></div></section>
 <section class="band paper" id="certs"><div class="wrap"><div class="head"><div><p class="kick">Certifications</p><h2 class="split">Recognised standards.</h2></div></div><div class="grid g3 stg">
-<div class="card"><h3>ISO 9001:2015</h3><p class="note">Quality management system. Certificate number and body {PH()}.</p></div><div class="card"><h3>Product test reports</h3><p class="note">{PH()}</p></div><div class="card"><h3>Other registrations</h3><p class="note">{PH()}</p></div></div></div></section>''' + bigcta(p)
+<div class="card"><h3>ISO 9001:2015</h3><p class="note">Quality management system. Certificate number and body {PH()}.</p></div><div class="card"><h3>Product test reports</h3><p class="note">{PH()}</p></div><div class="card"><h3>Other registrations</h3><p class="note">{PH()}</p></div></div>
+<div class="cta"><a class="btn ink" href="leadership.html">Leadership &amp; board {ARR}</a><a class="btn ln" href="investors.html">Investor centre</a></div></div></section>''' + bigcta(p)
     write('about.html', page('about.html', 'About us — Maheshwar Flooring Industries Limited', 'Company facts, board of directors, milestones and certifications of Maheshwar Flooring Industries Limited.', body, 'about'))
 
 # ----------------------------------------------------------------------------- PRODUCTS
@@ -128,7 +133,7 @@ def product_pages():
 <div><p class="kick">{E(VN[v])}</p><h2 class="split" style="font-size:clamp(28px,3vw,42px)">{"SUNSHINE range" if sun else E(name)}</h2><p class="lead" style="margin-top:12px">{E(about)}</p>
 <ul class="feat">{feats}</ul><div class="chips" style="margin-top:20px">{''.join(f'<a href="{p}applications.html">{APPS[a]}</a>' for a in ap)}</div>
 <div class="cta" style="margin-top:26px"><button class="btn ink" type="button" data-sample="{E(name)}">Add to sample request</button><a class="btn ln" href="{p}contact.html?type=quote">Request a quote</a></div></div></div></section>
-<section class="band paper"><div class="wrap split2" style="align-items:start"><div><p class="kick">Specification</p><h2 class="split">Technical details.</h2><p class="lead" style="margin-top:12px">{'From the SUNSHINE catalogue.' if sun else 'Technical data sheet to be published.'}</p><div class="docs" style="margin-top:20px"><a class="doc" href="{p}resources.html">{DOC}<div><b>Product data sheet</b><small>PDF · {PH()}</small></div></a><a class="doc" href="{p}resources.html#install">{DOC}<div><b>Installation guide</b><small>PDF · {PH()}</small></div></a></div></div>
+<section class="band paper"><div class="wrap split2" style="align-items:start"><div><p class="kick">Specification</p><h2 class="split">Technical details.</h2><p class="lead" style="margin-top:12px">{'From the SUNSHINE catalogue.' if sun else 'Technical data sheet to be published.'}</p><div class="docs" style="margin-top:20px">{pdoc('Product data sheet')}{pdoc('Test reports')}<a class="doc" href="{p}resources.html#install">{DOC}<div><b>Installation guidance</b><small>Page</small></div><span class="dl">View</span></a></div></div>
 <dl class="kv rv">{spec}</dl></div></section>{calc}
 <section class="band"><div class="wrap"><div class="head"><div><p class="kick">Related</p><h2 class="split">More in {E(VN[v])}.</h2></div><div class="cta"><a class="btn ln" href="{prev[0]}.html">← {E(prev[1])}</a><a class="btn ln" href="{nxt[0]}.html">{E(nxt[1])} →</a></div></div><div class="grid g3 stg">{''.join(pcard(p, s) for s in rel)}</div></div></section>''' + bigcta(p)
         write(f'products/{slug}.html', page(f'products/{slug}.html', f'{name} — Maheshwar Flooring Industries Limited', f'{summ} Manufactured by Maheshwar Flooring Industries Limited, Sitarganj, Uttarakhand.', body, 'products', p))
@@ -182,31 +187,6 @@ def sustainability():
 <section class="band paper"><div class="wrap"><p class="lead">MFIL’s sustainability data and policies will be published here. No claims are made on this page until verified data is available.</p></div></section>''' + bigcta(p)
     write('sustainability.html', page('sustainability.html', 'Sustainability — Maheshwar Flooring Industries Limited', 'Environment, people and governance at Maheshwar Flooring Industries Limited.', body, 'sustainability'))
 
-# ----------------------------------------------------------------------------- INVESTORS
-def investors():
-    p = ''
-    def docs(items):
-        return '<div class="docs">' + ''.join(f'<a class="doc" href="#" aria-disabled="true">{DOC}<div><b>{t}</b><small>{PH()}</small></div></a>' for t in items) + '</div>'
-    S = [('ipo', 'IPO & offer documents', f'<p class="lead">MFIL is at the pre-IPO stage. Offer documents will be published here when filed.</p><div style="margin-top:16px">{docs(["Draft Red Herring Prospectus (DRHP)", "Red Herring Prospectus (RHP)", "Prospectus", "Price band advertisement", "Basis of allotment"])}</div>'),
-         ('governance', 'Corporate governance', f'<p class="lead">Board composition, committees and governance reports.</p><div style="margin-top:16px">{docs(["Composition of Board committees", "Corporate governance report", "Terms of appointment of independent directors"])}</div>'),
-         ('board', 'Board of directors', '<div class="grid g2">' + ''.join(f'<div class="card"><div class="person"><i>{"".join(w[0] for w in n.split()[:2])}</i><div><b>{E(n)}</b><small>{r}</small></div></div></div>' for n, r in DIRS) + '</div><p class="note">As per MCA records.</p>'),
-         ('updates', 'Updates & announcements', docs(['Stock exchange intimations', 'Press releases'])),
-         ('shareholding', 'Shareholding pattern', docs(['Shareholding pattern — latest quarter'])),
-         ('presentation', 'Investor presentation', docs(['Investor presentation', 'Earnings call transcripts'])),
-         ('dividend', 'Dividend', docs(['Dividend history', 'Unclaimed dividend details'])),
-         ('financials', 'Financial reports', docs(['Audited financial statements', 'Quarterly results'])),
-         ('annual', 'Annual report & return', docs(['Annual report', 'Annual return (MGT-7)'])),
-         ('policies', 'Policies', docs(['Code of conduct', 'Whistle-blower / vigil mechanism policy', 'Related party transactions policy', 'CSR policy', 'Policy for determination of materiality', 'Archival policy'])),
-         ('grievance', 'Investor grievance', f'<p class="lead">Shareholders can raise queries or grievances with the company secretary. SEBI SCORES and ODR links will be added on listing.</p><div style="margin-top:16px">{docs(["Grievance redressal mechanism", "Registrar & transfer agent details"])}</div>'),
-         ('reg46', 'Regulation 46 disclosures', f'<p class="lead">Disclosures under Regulation 46 of the SEBI (LODR) Regulations, 2015 will be maintained here after listing.</p><div style="margin-top:16px">{docs(["Details of business", "Memorandum & Articles of Association", "Familiarisation programme", "Credit ratings"])}</div>'),
-         ('contact', 'Investor contact', f'<dl class="kv"><dt>Company secretary &amp; compliance officer</dt><dd>{PH()}</dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Registered office</dt><dd>10703/25, Ground Floor, Jhandewalan Road, Nabi Karim, Paharganj, New Delhi – 110055 <span class="ph">To confirm</span></dd><dt>CIN</dt><dd>U36100DL2006PLC151880</dd><dt>Registrar &amp; transfer agent</dt><dd>{PH()}</dd></dl>')]
-    nav = ''.join(f'<a href="#{i}">{t}</a>' for i, t, _ in S)
-    secs = ''.join(f'<div class="sec2 rv" id="{i}"><h2>{t}</h2>{c}</div>' for i, t, c in S)
-    body = hero_inner(p, [(None, 'Investors')], 'Investor relations.', 'Governance, disclosures and offer documents of Maheshwar Flooring Industries Limited.', 'st_aerial_estate', 'Illustrative aerial') + f'''
-<section class="stats"><div class="wrap"><div class="st"><b>Unlisted</b><span>Public company</span></div><div class="st"><b>Pre-IPO</b><span>Current stage</span></div><div class="st"><b><span data-n="2006">2006</span></b><span>Incorporated</span></div><div class="st"><b><span data-n="7">7</span></b><span>Board members</span></div><div class="st"><b>RoC</b><span>Delhi</span></div></div></section>
-<section class="band"><div class="wrap side"><nav aria-label="Investor sections">{nav}</nav><div>{secs}<p class="note" style="margin-top:20px">Documents marked “To be updated” will be published when available. Nothing on this website is an offer or solicitation to buy securities.</p></div></div></section>'''
-    write('investors.html', page('investors.html', 'Investor relations — Maheshwar Flooring Industries Limited', 'Corporate governance, financial reports, policies, investor grievance and SEBI Regulation 46 disclosures of MFIL.', body, 'investors', solid=False))
-
 # ----------------------------------------------------------------------------- OTHER PAGES
 def projects():
     p = ''
@@ -235,7 +215,7 @@ FAQ = [('What widths does SUNSHINE vinyl flooring come in?', 'SUNSHINE rolls are
 def resources():
     p = ''
     body = hero_inner(p, [(None, 'Resources')], 'Catalogues, guides and answers.', 'Downloads, installation, care and frequently asked questions.', 'minimal') + subnav([('downloads', 'Downloads'), ('install', 'Installation'), ('care', 'Care & maintenance'), ('faq', 'FAQ'), ('glossary', 'Glossary')]) + f'''
-<section class="band" id="downloads"><div class="wrap"><div class="head"><div><p class="kick">Downloads</p><h2 class="split">Catalogues &amp; documents.</h2></div></div><div class="grid g2 stg">{''.join(f'<a class="doc" href="#" aria-disabled="true">{DOC}<div><b>{t}</b><small>PDF · {PH()}</small></div></a>' for t in ['SUNSHINE vinyl flooring catalogue', 'Company profile', 'Product data sheets', 'Coated fabrics shade card', 'ISO 9001:2015 certificate', 'Export price list (on request)'])}</div></div></section>
+<section class="band" id="downloads"><div class="wrap"><div class="head"><div><p class="kick">Downloads</p><h2 class="split">Catalogues &amp; documents.</h2></div></div><div class="grid g2 stg">{''.join(pdoc(t) for t in ['SUNSHINE vinyl flooring catalogue', 'Company profile', 'Product data sheets', 'Coated fabrics shade card', 'ISO 9001:2015 certificate', 'Export price list (on request)'])}</div></div></section>
 <section class="band paper" id="install"><div class="wrap split2" style="align-items:start"><div><p class="kick">Installation</p><h2 class="split">Laying vinyl sheet flooring.</h2><p class="lead" style="margin-top:12px">General good practice. Follow the product-specific guide when published.</p></div>
 <div class="tl rv"><div><b>Prepare</b><p>Subfloor must be clean, dry, level and free of dust and grease.</p></div><div><b>Acclimatise</b><p>Unroll material in the room and let it relax before cutting.</p></div><div><b>Cut &amp; fit</b><p>Cut oversize, then trim to walls; match the pattern at seams.</p></div><div><b>Fix</b><p>Use the recommended adhesive or tape method for the area. Product-specific method {PH()}.</p></div><div><b>Finish</b><p>Roll out air bubbles and fit skirting or edge trims.</p></div></div></div></section>
 <section class="band" id="care"><div class="wrap grid g3 stg"><div class="card"><h3>Daily</h3><p class="note">Sweep or vacuum to remove grit.</p></div><div class="card"><h3>Weekly</h3><p class="note">Damp mop with a mild, neutral cleaner.</p></div><div class="card"><h3>Protect</h3><p class="note">Use entrance mats and furniture pads; avoid dragging heavy items.</p></div></div></section>
@@ -247,13 +227,14 @@ def news():
     p = ''
     body = hero_inner(p, [(None, 'News & media')], 'News & media.', 'Company announcements, exhibitions and media resources.', 'st_worker_walk', 'Illustrative still') + f'''
 <section class="band"><div class="wrap"><div class="grid g3 stg">{''.join(f'<div class="card"><small class="note" style="margin:0">{c}</small><h3 style="margin-top:6px">{PH("Headline to be updated")}</h3><p class="note">{PH()}</p></div>' for c in ['Company news', 'Exhibitions', 'Media coverage'])}</div></div></section>
-<section class="band paper"><div class="wrap split2"><div><p class="kick">Media kit</p><h2 class="split">For the press.</h2></div><div class="docs">{''.join(f'<a class="doc" href="#" aria-disabled="true">{DOC}<div><b>{t}</b><small>{PH()}</small></div></a>' for t in ['Logo pack', 'Company fact sheet', 'Plant photographs'])}</div></div></section>'''
+<section class="band paper"><div class="wrap split2"><div><p class="kick">Media kit</p><h2 class="split">For the press.</h2></div><div class="docs">{''.join(pdoc(t) for t in ['Logo pack', 'Company fact sheet', 'Plant photographs'])}</div></div></section>'''
     write('news.html', page('news.html', 'News & media — Maheshwar Flooring Industries Limited', 'News, exhibitions and media resources from MFIL.', body, 'news'))
 
 def careers():
     p = ''
     body = hero_inner(p, [(None, 'Careers')], 'Build what India stands on.', 'Careers in manufacturing, quality, sales and exports.', 'st_worker_machine', 'Illustrative still') + f'''
 <section class="band"><div class="wrap grid g4 stg">{''.join(f'<div class="card"><h3>{t}</h3><p class="note">{d}</p></div>' for t, d in [('Production', 'Operators and supervisors at Sitarganj.'), ('Quality', 'Lab and inspection roles.'), ('Sales', 'Domestic sales and dealer development.'), ('Exports', 'International business and documentation.')])}</div></section>
+<section class="band tight"><div class="wrap"><div class="alert rv"><b>Recruitment fraud alert</b><span>MFIL never asks candidates for money at any stage of hiring. Report suspicious offers to {EMAIL}.</span></div></div></section>
 <section class="band paper"><div class="wrap split2" style="align-items:start"><div><p class="kick">Openings</p><h2 class="split">Current vacancies.</h2><p class="lead" style="margin-top:12px">{PH()}</p></div>
 <form class="form rv"><label>Name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label><label class="f">Area of interest<select name="type"><option>Production</option><option>Quality</option><option>Sales</option><option>Exports</option><option>Other</option></select></label><label class="f">Message<textarea name="msg"></textarea></label><div class="f"><button class="btn ink" type="submit">Send application</button></div><p class="ok f" style="display:none"></p></form></div></section>'''
     write('careers.html', page('careers.html', 'Careers — Maheshwar Flooring Industries Limited', 'Careers at MFIL in production, quality, sales and exports.', body, 'careers'))
@@ -283,6 +264,6 @@ def notfound():
     write('404.html', page('404.html', 'Page not found — Maheshwar Flooring Industries Limited', 'Page not found', body, p=SITE, solid=True))
 
 def seo():
-    pages = ['', 'about.html', 'products.html', 'applications.html', 'visualiser.html', 'manufacturing.html', 'global.html', 'sustainability.html', 'investors.html', 'projects.html', 'where-to-buy.html', 'resources.html', 'news.html', 'careers.html', 'contact.html', 'privacy.html', 'disclaimer.html'] + [f'products/{s[0]}.html' for s in P]
+    pages = ['', 'about.html', 'products.html', 'applications.html', 'visualiser.html', 'manufacturing.html', 'global.html', 'sustainability.html', 'investors.html', 'projects.html', 'where-to-buy.html', 'resources.html', 'news.html', 'careers.html', 'contact.html', 'privacy.html', 'disclaimer.html', 'terms.html', 'sitemap.html', 'leadership.html', 'csr.html', 'suppliers.html', 'gallery.html', 'ipo.html', 'regulation-46.html'] + [f'products/{s[0]}.html' for s in P]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in pages) + '</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')

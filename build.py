@@ -49,7 +49,9 @@ DIRS = [('Prem Kapoor', 'Director'), ('Bihari Lal', 'Director'), ('Mahesh Kumar'
 MARKETS = [('United Kingdom', 'Europe'), ('Saudi Arabia', 'Middle East'), ('UAE (Dubai)', 'Middle East'), ('China', 'East Asia'), ('Vietnam', 'South-East Asia'), ('Singapore', 'South-East Asia')]
 
 # ---------------------------------------------------------------- chrome
-NAV = [('about.html', 'About'), ('MEGA', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Visualiser'), ('manufacturing.html', 'Manufacturing'), ('global.html', 'Global'), ('investors.html', 'Investors'), ('contact.html', 'Contact')]
+NAV = [('M:co', 'Company'), ('MEGA', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Visualiser'), ('global.html', 'Global'), ('M:inv', 'Investors'), ('contact.html', 'Contact')]
+SMALL = {'co': ('about', [('about.html', 'About MFIL'), ('leadership.html', 'Leadership & board'), ('manufacturing.html', 'Manufacturing & quality'), ('sustainability.html', 'Sustainability'), ('csr.html', 'CSR'), ('projects.html', 'Projects & clients'), ('gallery.html', 'Media gallery'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers')]),
+         'inv': ('investors', [('investors.html', 'Investor centre'), ('ipo.html', 'IPO & offer documents'), ('regulation-46.html', 'Regulation 46 disclosures'), ('investors.html#financials', 'Financial results'), ('investors.html#policies', 'Codes & policies'), ('investors.html#governance', 'Corporate governance'), ('investors.html#meetings', 'General meetings'), ('investors.html#grievance', 'Investor grievance'), ('investors.html#contact', 'Investor contact')])}
 
 def mega(p):
     cols = ''.join(f'<div><h4>{E(n)}</h4>' + ''.join(f'<a href="{p}products/{s}.html">{E(nm)}</a>' for s, nm, v, *_ in P if v == k) + '</div>' for k, n, *_ in VERTS)
@@ -58,25 +60,31 @@ def mega(p):
 def header(p, cur):
     items = ''
     for href, label in NAV:
-        if href == 'MEGA':
+        if href.startswith('M:'):
+            key, links = SMALL[href[2:]]
+            on = ' on' if cur in [l.split('.')[0].split('#')[0] for l, _ in links] or cur == key else ''
+            items += f'<div class="mm{on}"><button type="button" aria-expanded="false" aria-haspopup="true">{label} <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="mega sm" role="menu">' + ''.join(f'<a href="{p}{l}">{t}</a>' for l, t in links) + '</div></div>'
+        elif href == 'MEGA':
             items += f'<div class="mm{" on" if cur=="products" else ""}"><button type="button" aria-expanded="false" aria-haspopup="true">Products <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>{mega(p)}</div>'
         else:
             items += f'<a href="{p}{href}"{" class=on" if cur==href.split(".")[0] else ""}>{label}</a>'
-    dl = [('index.html', 'Home'), ('about.html', 'About'), ('products.html', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Floor visualiser'), ('manufacturing.html', 'Manufacturing & quality'), ('global.html', 'Global reach'),
-          ('projects.html', 'Projects & clients'), ('sustainability.html', 'Sustainability'), ('investors.html', 'Investor relations'), ('where-to-buy.html', 'Where to buy'), ('resources.html', 'Resources'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('contact.html', 'Contact')]
+    dl = [('index.html', 'Home'), ('about.html', 'About'), ('leadership.html', 'Leadership & board'), ('products.html', 'Products'), ('applications.html', 'Applications'), ('visualiser.html', 'Floor visualiser'), ('manufacturing.html', 'Manufacturing & quality'), ('global.html', 'Global reach'),
+          ('projects.html', 'Projects & clients'), ('sustainability.html', 'Sustainability'), ('investors.html', 'Investor relations'), ('ipo.html', 'IPO & offer documents'), ('regulation-46.html', 'Regulation 46 disclosures'), ('csr.html', 'CSR'), ('gallery.html', 'Media gallery'), ('where-to-buy.html', 'Where to buy'), ('resources.html', 'Resources'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers'), ('contact.html', 'Contact')]
     drawer = ''.join(f'<a href="{p}{h}">{l}</a>' for h, l in dl)
-    return f'''<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 234 100" style="--l1:#fff;--l2:#d7e6f5;--l3:#9fd3ee;--l4:#7fe3dc"><use href="#mkw"/></svg><div class="bar"><i></i></div></div>
+    return f'''<a class="skip" href="#main">Skip to content</a><div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 234 100" style="--l1:#fff;--l2:#d7e6f5;--l3:#9fd3ee;--l4:#7fe3dc"><use href="#mkw"/></svg><div class="bar"><i></i></div></div>
 <div class="prog" id="prog"></div>
 <header class="hd"><div class="wrap in">
  <a class="brand" href="{p}index.html" aria-label="Maheshwar Flooring Industries Limited — home"><svg class="w" viewBox="0 0 234 100"><use href="#mkw"/></svg><svg class="c" viewBox="0 0 234 100"><use href="#mk"/></svg></a>
  <nav class="nav" aria-label="Main">{items}</nav>
+ <button class="sbtn" type="button" aria-label="Search the site (Ctrl+K)" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
  <a class="btn pri" href="{p}contact.html?type=sample">Request a sample</a>
  <button class="burger" type="button" aria-label="Open menu"><i></i><i></i><i></i></button>
 </div></header>
-<nav class="drawer" aria-label="Mobile menu"><button class="x" type="button" aria-label="Close menu">×</button>{drawer}<small>{E(EMAIL)}</small></nav>'''
+<nav class="drawer" aria-label="Mobile menu"><button class="x" type="button" aria-label="Close menu">×</button><button class="dsearch" type="button" data-search>Search the site…</button>{drawer}<small>{E(EMAIL)}</small></nav>
+<div class="srch" role="dialog" aria-modal="true" aria-label="Search"><div class="sbox"><input type="search" placeholder="Search products, pages, investor documents…" aria-label="Search" autocomplete="off"><button type="button" class="sx" aria-label="Close search">Esc</button></div><ul class="sres"></ul></div>'''
 
 def footer(p):
-    soc = ''.join(f'<a href="#" aria-label="{n} (to be added)"><svg viewBox="0 0 24 24"><path d="{d}"/></svg></a>' for n, d in [
+    soc = ''.join(f'<span class="s" title="{n} — link to be added" aria-label="{n} (to be added)"><svg viewBox="0 0 24 24"><path d="{d}"/></svg></span>' for n, d in [
         ('LinkedIn', 'M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-1.9 3.5-1.9 3.4 0 4 2.2 4 5V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z'),
         ('YouTube', 'M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z'),
         ('Instagram', 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z')])
@@ -86,14 +94,14 @@ def footer(p):
   <div><svg viewBox="0 0 234 100" style="height:56px;width:131px;--l1:#fff;--l2:#d7e6f5;--l3:#9fd3ee;--l4:#7fe3dc"><use href="#mkw"/></svg>
    <p style="margin-top:16px;max-width:36ch">Maheshwar Flooring Industries Limited — PVC floor coverings, coated fabrics, films &amp; sheeting, compounds and geomembranes from SIDCUL Sitarganj, Uttarakhand.</p>
    <p style="margin-top:12px">CIN U36100DL2006PLC151880 · ISO 9001:2015</p><div class="soc">{soc}</div></div>
-  {col('Company', [('about.html', 'About us'), ('manufacturing.html', 'Manufacturing'), ('sustainability.html', 'Sustainability'), ('projects.html', 'Projects & clients'), ('news.html', 'News & media'), ('careers.html', 'Careers')])}
+  {col('Company', [('about.html', 'About us'), ('leadership.html', 'Leadership'), ('manufacturing.html', 'Manufacturing'), ('sustainability.html', 'Sustainability'), ('csr.html', 'CSR'), ('gallery.html', 'Media gallery'), ('news.html', 'News & media'), ('careers.html', 'Careers'), ('suppliers.html', 'Suppliers')])}
   {col('Products', [('products.html?v=fc', 'Floor coverings'), ('products.html?v=cf', 'Coated fabrics'), ('products.html?v=fs', 'Films & sheeting'), ('products.html?v=ci', 'Compounds & infra'), ('visualiser.html', 'Floor visualiser'), ('resources.html', 'Catalogues')])}
-  {col('Investors', [('investors.html#governance', 'Corporate governance'), ('investors.html#financials', 'Financial reports'), ('investors.html#annual', 'Annual reports'), ('investors.html#policies', 'Policies'), ('investors.html#reg46', 'Regulation 46'), ('investors.html#contact', 'Investor contact')])}
-  {col('Connect', [('contact.html', 'Contact us'), ('where-to-buy.html', 'Where to buy'), ('global.html', 'Export enquiries'), ('contact.html?type=sample', 'Request samples'), ('privacy.html', 'Privacy policy'), ('disclaimer.html', 'Disclaimer')])}
+  {col('Investors', [('investors.html', 'Investor centre'), ('ipo.html', 'IPO & offer documents'), ('investors.html#financials', 'Financial results'), ('investors.html#annual', 'Annual report & return'), ('investors.html#policies', 'Codes & policies'), ('regulation-46.html', 'Regulation 46 disclosures'), ('investors.html#grievance', 'Investor grievance')])}
+  {col('Connect', [('contact.html', 'Contact us'), ('where-to-buy.html', 'Where to buy'), ('global.html', 'Export enquiries'), ('contact.html?type=sample', 'Request samples'), ('privacy.html', 'Privacy policy'), ('terms.html', 'Terms of use'), ('disclaimer.html', 'Disclaimer'), ('sitemap.html', 'Sitemap')])}
  </div>
- <div class="fb"><span>© <span id="yr">2026</span> Maheshwar Flooring Industries Limited. Photographs and footage are illustrative (Unsplash, Pexels).</span><span>Website concept by Priyansh Malik · Draft for client review</span></div>
+ <div class="fb"><span>© <span id="yr">2026</span> Maheshwar Flooring Industries Limited. Photographs and footage are illustrative (Unsplash, Pexels).</span><span><a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES</a> · <a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR</a> · Website concept by Priyansh Malik · Draft for client review</span></div>
 </div></footer>
-<div class="fab"><button class="bk" type="button" aria-label="Open sample request"><b>0</b>Sample request</button><button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#E3E8EC" stroke-width="2"/><circle class="pg" cx="26" cy="26" r="24" fill="none" stroke="#3CC4BE" stroke-width="2" stroke-dasharray="151" stroke-dashoffset="151"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#0B1A2C" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+<div class="toast" role="status" aria-live="polite"></div><div class="fab"><button class="bk" type="button" aria-label="Open sample request"><b>0</b>Sample request</button><button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#E3E8EC" stroke-width="2"/><circle class="pg" cx="26" cy="26" r="24" fill="none" stroke="#3CC4BE" stroke-width="2" stroke-dasharray="151" stroke-dashoffset="151"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#0B1A2C" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 <aside class="bd2" aria-label="Sample request" data-contact="{p}contact.html"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Sample request</h3><button class="btn ln bdx" type="button" style="min-height:44px;padding:0 16px">Close</button></div>
 <p style="color:var(--mute);margin-top:8px;font-size:15px">Up to 6 designs per request. Our team will confirm availability and dispatch.</p><ul></ul><button class="btn pri bgo" type="button">Continue to request form</button></aside>'''
 
@@ -117,7 +125,7 @@ def page(name, title, desc, body, cur='', p='', solid=False, extra_js=''):
 <link rel="stylesheet" href="{p}assets/css/site.css">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"Organization","name":"Maheshwar Flooring Industries Limited","url":SITE,"logo":SITE+"img/logo_fill.png","email":EMAIL,"address":{"@type":"PostalAddress","streetAddress":"A-194(B), SIDCUL Sitarganj Industrial Area","addressLocality":"Sitarganj, Udham Singh Nagar","addressRegion":"Uttarakhand","postalCode":"262405","addressCountry":"IN"}})}</script>
 </head>
-<body{' data-solid="1"' if solid else ''}>
+<body data-root="{p}"{' data-solid="1"' if solid else ''}>
 {SYM.replace('__P__', p)}
 {header(p, cur)}
 <main id="main">
@@ -126,6 +134,7 @@ def page(name, title, desc, body, cur='', p='', solid=False, extra_js=''):
 {footer(p)}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 {f'<script src="{p}assets/js/viz.js" defer></script>' if 'vzc' in body else ''}
+<script src="{p}assets/js/search-index.js" defer></script>
 <script src="{p}assets/js/site.js" defer></script>
 {extra_js}
 </body>
@@ -158,6 +167,20 @@ def write(path, s):
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(s)
 
+def pdoc(t, note=None):
+    return f'<div class="doc pend" tabindex="0">{DOC}<div><b>{t}</b><small>{note or PH()}</small></div><span class="dl">PDF</span></div>'
+
+PAGES_INDEX = []
+_write = write
+def write(path, s):
+    import re
+    if path.endswith('.html') and path != '404.html':
+        t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'<meta name="description" content="(.*?)"', s)
+        hs = re.findall(r'<h2[^>]*>(.*?)</h2>', s)
+        PAGES_INDEX.append({'u': path, 't': html.unescape(t.group(1).split(' — ')[0]) if t else path, 'd': html.unescape(d.group(1)) if d else '', 'k': ' '.join(html.unescape(re.sub('<[^>]+>', '', h)) for h in hs)[:600]})
+    _write(path, s)
+
 from pages import build_all
 build_all(globals())
-print('built')
+_write('assets/js/search-index.js', 'window.MFIL_INDEX=' + json.dumps(PAGES_INDEX, ensure_ascii=False) + ';')
+print('built', len(PAGES_INDEX))
